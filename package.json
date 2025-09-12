@@ -1,6 +1,6 @@
 {
   "name": "uranium-tools-mcp",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "title": "Uranium MCP",
   "description": "MCP for Uranium NFT tools to mint, list, and manage digital assets on the permaweb.",
   "main": "build/index.js",
