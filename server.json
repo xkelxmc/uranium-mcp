@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.xkelxmc/uranium-mcp",
+  "description": "MCP for Uranium NFT tools to mint, list, and manage digital assets on the permaweb.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/xkelxmc/uranium-mcp",
+    "source": "github"
+  },
+  "version": "1.0.8",
+  "packages": [
+    {
+      "registry_type": "npm",
+      "registry_base_url": "https://registry.npmjs.org",
+      "identifier": "uranium-tools-mcp",
+      "version": "1.0.8",
+      "transport": {
+        "type": "stdio"
+      },
+      "environment_variables": [
+        {
+          "description": "You can generate an API key from your Uranium account settings: https://portal.uranium.pro/dashboard/profile/api-keys",
+          "is_required": true,
+          "format": "string",
+          "is_secret": true,
+          "name": "URANIUM_API_KEY"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "name": "uranium-tools-mcp",
+  "version": "1.0.8",
+  "title": "Uranium MCP",
+  "description": "MCP for Uranium NFT tools to mint, list, and manage digital assets on the permaweb.",
+  "main": "build/index.js",
+  "bin": {
+    "uranium-tools-mcp": "cli.js"
+  },
+  "module": "./src/index.ts",
+  "mcpName": "io.github.xkelxmc/uranium-mcp",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "build",
+    "README.md",
+    "cli.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xkelxmc/uranium-mcp.git"
+  },
+  "homepage": "https://github.com/xkelxmc/uranium-mcp#readme",
+  "scripts": {
+    "build:dev": "rm -rf build && tsdown && chmod 755 cli.js",
+    "build": "rm -rf build && tsdown --minify && chmod 755 cli.js",
+    "start": "node build/index.js",
+    "dev": "tsdown --watch",
+    "clean": "rm -rf build",
+    "prettier": "prettier --write .",
+    "mcp:stdio": "npm run build:dev && TRANSPORT_MODE=stdio node build/index.js",
+    "mcp:http": "npm run build:dev && TRANSPORT_MODE=http node build/index.js",
+    "mcp:inspect": "npm run build:dev && (TRANSPORT_MODE=http node build/index.js &) && sleep 2 && npx @modelcontextprotocol/inspector http://localhost:3000/mcp",
+    "dev:stdio": "npm run build:dev && npx @modelcontextprotocol/inspector -e TRANSPORT_MODE=stdio -e DEBUG=true node build/index.js",
+    "dev:http": "npm run build:dev && DEBUG=true TRANSPORT_MODE=http node build/index.js",
+    "generate:readme": "node utils/generate-readme.js",
+    "publish-mcp-to-registry": "mcp-publisher publish",
+    "pub:release": "pnpm build && npm publish"
+  },
+  "keywords": [
+    "mcp",
+    "uranium",
+    "nft",
+    "blockchain",
+    "assets",
+    "collections"
+  ],
+  "author": {
+    "name": "uranium"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "axios": "^1.11.0",
+    "zod": "^4.0.17"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "tsdown": "^0.14.1",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "prettier": "^3.5.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

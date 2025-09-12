@@ -1,0 +1,14 @@
+# configurations
+.idea
+
+# installed files
+node_modules
+
+# git folder
+.git
+
+# data
+data
+build
+dist
+.env
